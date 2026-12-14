@@ -53,7 +53,12 @@ export default function RegistroAdminPage() {
       const res = await fetch(`${API}/adminRegister`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({
+          name: form.name,
+          password: form.password,
+          password2: form.password2,
+          invite_code: form.invite_code,
+        }),
       })
       const data = await res.json()
       if (!res.ok || !data.ok) {
