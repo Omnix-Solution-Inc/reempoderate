@@ -20,6 +20,25 @@ export default function RegistroPage() {
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [k]: e.target.value })
 
+  // Guarda el intento en cuanto hay un correo válido, para que no se pierda
+  // el contacto si la persona abandona antes de terminar el registro.
+  function avisarIntento(status: string, motivo = '') {
+    const correo = form.email.trim()
+    if (!correo.includes('@')) return
+    fetch(`${API}/portalSignupPing`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: correo,
+        name: form.name,
+        source_page: '/portal/registro',
+        status,
+        error_reason: motivo,
+      }),
+      keepalive: true,
+    }).catch(() => {})
+  }
+
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
     setError('')
@@ -46,9 +65,13 @@ export default function RegistroPage() {
       })
       const regData = await reg.json()
       if (!reg.ok) {
-        setError(regData.error || 'No pudimos completar tu registro')
+        const motivo = regData.error || 'No pudimos completar tu registro'
+        setError(motivo)
+        avisarIntento('falló', motivo)
         return
       }
+
+      avisarIntento('cuenta creada')
 
       // Auto-login tras el registro
       const login = await fetch(`${API}/portalLogin`, {
@@ -100,6 +123,7 @@ export default function RegistroPage() {
               type="email"
               value={form.email}
               onChange={set('email')}
+              onBlur={() => avisarIntento('correo capturado')}
               required
               placeholder="tucorreo@ejemplo.com"
               className="w-full border border-bloom/30 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-bloom-deep"

@@ -11,7 +11,7 @@ const API = 'https://witmakers-1a5946c3.base44.app/functions'
 
 export default function RegistroAdminPage() {
   const router = useRouter()
-  const [form, setForm] = useState({ name: '', password: '', password2: '', invite_code: '' })
+  const [form, setForm] = useState({ name: '', email: '', password: '', password2: '', invite_code: '' })
   const [show, setShow] = useState(false)
   const [show2, setShow2] = useState(false)
   const [error, setError] = useState('')
@@ -21,6 +21,25 @@ export default function RegistroAdminPage() {
 
   const set = (k: string) => (e: React.ChangeEvent<HTMLInputElement>) =>
     setForm({ ...form, [k]: e.target.value })
+
+  // Guarda el intento en cuanto hay un correo válido, para no perder el
+  // contacto si la persona abandona antes de terminar.
+  function avisarIntento(status: string, motivo = '') {
+    const correo = form.email.trim()
+    if (!correo.includes('@')) return
+    fetch(`${API}/portalSignupPing`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        email: correo,
+        name: form.name,
+        source_page: '/auth/registro',
+        status,
+        error_reason: motivo,
+      }),
+      keepalive: true,
+    }).catch(() => {})
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault()
@@ -38,7 +57,9 @@ export default function RegistroAdminPage() {
       })
       const data = await res.json()
       if (!res.ok || !data.ok) {
-        setError(data.error || 'No pudimos crear tu cuenta')
+        const motivo = data.error || 'No pudimos crear tu cuenta'
+        setError(motivo)
+        avisarIntento('falló', motivo)
         return
       }
 
@@ -49,6 +70,7 @@ export default function RegistroAdminPage() {
         body: JSON.stringify({ name: form.name, password: form.password }),
       })
       const loginData = await loginRes.json()
+      avisarIntento('cuenta creada')
       if (loginRes.ok && loginData.token) {
         localStorage.setItem('ree_admin', JSON.stringify({ token: loginData.token, name: loginData.name }))
         router.push('/dashboard')
@@ -79,6 +101,20 @@ export default function RegistroAdminPage() {
               onChange={set('name')}
               required
               placeholder="Tu nombre de usuario"
+              className={`${inputBase} border-gray-200 focus:border-bloom-deep`}
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-gray-600 mb-1">
+              Tu correo <span className="text-gray-400 font-normal">(opcional, para avisarte)</span>
+            </label>
+            <input
+              type="email"
+              value={form.email}
+              onChange={set('email')}
+              onBlur={() => avisarIntento('correo capturado')}
+              placeholder="tucorreo@ejemplo.com"
               className={`${inputBase} border-gray-200 focus:border-bloom-deep`}
             />
           </div>
@@ -171,6 +207,16 @@ export default function RegistroAdminPage() {
         </form>
 
         <p className="text-sm text-gray-500 mt-6">
+          ¿Buscas tu cuenta de estudiante?{' '}
+          <Link
+            href="/portal/registro"
+            className="text-bloom-deep font-medium hover:underline underline-offset-2 transition"
+          >
+            Créala aquí
+          </Link>
+        </p>
+
+        <p className="text-sm text-gray-500 mt-2">
           ¿Ya tienes cuenta?{' '}
           <Link
             href="/auth/login"
