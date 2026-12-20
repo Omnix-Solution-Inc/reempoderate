@@ -20,6 +20,7 @@ const es: Dict = {
   'nav.rueda': 'Rueda de la Vida',
   'nav.bio': 'Bio',
   'nav.libros': 'Libros',
+  'nav.blog': 'Blog',
   'nav.acceder': 'Acceder',
 
   // ===== HERO =====
@@ -330,6 +331,7 @@ const en: Dict = {
   'nav.rueda': 'Wheel of Life',
   'nav.bio': 'About',
   'nav.libros': 'Books',
+  'nav.blog': 'Blog',
   'nav.acceder': 'Log in',
 
   // ===== HERO =====

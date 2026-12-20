@@ -13,6 +13,7 @@ export function Navbar() {
     { href: '#metodo', label: t('nav.metodo') },
     { href: '#coaching', label: t('nav.coaching') },
     { href: '/rueda-de-la-vida', label: t('nav.rueda') },
+    { href: '/blog', label: t('nav.blog') },
     { href: '#bio', label: t('nav.bio') },
   ]
 
@@ -71,6 +72,9 @@ export function Navbar() {
           ))}
           <Link href="/libros" className="hover:text-bloom-deep transition" onClick={() => setIsOpen(false)}>
             {t('nav.libros')}
+          </Link>
+          <Link href="/blog" className="hover:text-bloom-deep transition" onClick={() => setIsOpen(false)}>
+            {t('nav.blog')}
           </Link>
         </div>
       )}
