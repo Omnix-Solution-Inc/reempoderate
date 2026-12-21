@@ -8,6 +8,7 @@ export type Bloque =
   | { tipo: 'lista'; items: string[] }
   | { tipo: 'listaNumerada'; items: string[] }
   | { tipo: 'destacado'; texto: string }
+  | { tipo: 'tabla'; cabecera: string[]; filas: string[][] }
 
 export type Version = {
   titulo: string
@@ -127,7 +128,7 @@ const articuloVibracion: Articulo = {
       {
         tipo: 'p',
         texto:
-          'At ReEmpodérate —where the name is already the method: Re- (to return), em-power (to place the power within) and -ate (upon yourself)— we look at that mismatch with honesty. To separate what is symbolic from self-deception, and keep what truly transforms.',
+          'At ReEmpowerYou —where the name is already the method: Re- (to return), empower (to place the power within) and you (upon yourself)— we look at that mismatch with honesty. To separate what is symbolic from self-deception, and keep what truly transforms.',
       },
       { tipo: 'h2', texto: 'What the manifestation map gets right (and what it confuses)' },
       {
@@ -188,7 +189,215 @@ const articuloVibracion: Articulo = {
   },
 }
 
-export const articulos: Articulo[] = [articuloVibracion]
+const articuloValores: Articulo = {
+  slug: 'valores-y-toma-de-decisiones',
+  fecha: '2026-12-21',
+  minutos: 5,
+  es: {
+    titulo: 'Valores y toma de decisiones: el filtro que define quién eres',
+    resumen:
+      'Tus valores son la brújula interna que sostiene cada elección. Aquí tienes la Tríada de la Coherencia aplicada a las decisiones y un filtro de tres preguntas para elegir desde quien decides ser.',
+    fechaTexto: '21 de diciembre de 2026',
+    imagenAlt: 'Bucle de Realidad 3D y Escala de Atracción Emocional',
+    imagenPie: 'Los valores como brújula interna: el filtro que sostiene cada decisión.',
+    bloques: [
+      {
+        tipo: 'p',
+        texto:
+          'En ReEmpodérate, los valores funcionan como tu brújula interna: revelan lo que importa para ti en lo más profundo y sostienen tus elecciones en cada etapa.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Cuando atraviesas una transición —una reinvención profesional, una nueva dinámica familiar o un cambio de rumbo personal—, tus valores te devuelven al centro y te permiten escuchar tu propio criterio con claridad y presencia.',
+      },
+      { tipo: 'h2', texto: 'La Tríada de la Coherencia: Ser, Hacer y Tener' },
+      {
+        tipo: 'p',
+        texto:
+          'Tus valores cobran vida cuando recorren tres movimientos integrados en tu día a día:',
+      },
+      {
+        tipo: 'lista',
+        items: [
+          'SER — Reconocerlos. Pregúntate qué eliges honrar por encima de todo: libertad, familia, honestidad, crecimiento, calma. Cuando tu valor está claro, tus decisiones nacen desde la coherencia.',
+          'HACER — Habitarlos en acciones pequeñas. Un valor se hace visible en tu agenda. Cuando valoras la familia, se refleja en tu tiempo; cuando valoras la libertad, se refleja en tus límites; cuando valoras el crecimiento, se refleja en lo que eliges aprender cada semana.',
+          'TENER — El resultado como consecuencia. Lo que deseas construir florece como efecto natural de quién eliges ser y de las acciones que sostienes cada día en coherencia.',
+        ],
+      },
+      {
+        tipo: 'destacado',
+        texto:
+          'Cuando integras el Ser antes del Tener, cada paso te llena de paz, incluso mientras el resultado sigue tomando forma.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'La pregunta que abre horizontes en coaching ontológico es: «¿desde qué valores elijo lograrlo y quién decido ser en el camino?».',
+      },
+      { tipo: 'h2', texto: 'Cada decisión expresa un valor' },
+      {
+        tipo: 'p',
+        texto:
+          'Cada elección que realizas responde a una brújula interior: ¿qué valoro más aquí? Cuando priorizas la seguridad, eliges lo conocido y construyes estabilidad. Cuando priorizas la libertad, te abres a lo nuevo y expandes tu horizonte.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Cuando decides en sintonía con tus valores, tu energía se alinea y tu criterio gana firmeza.',
+      },
+      {
+        tipo: 'tabla',
+        cabecera: ['Señal interna', 'Qué está floreciendo en ti', 'Pregunta de espejo'],
+        filas: [
+          [
+            'Paz tras elegir',
+            'Tu acción honra tu Ser y tus acuerdos internos.',
+            '¿Qué valor estoy fortaleciendo hoy?',
+          ],
+          [
+            'Claridad en la duda',
+            'Tu criterio propio guía el siguiente paso.',
+            '¿Qué parte de mí está creciendo con esta elección?',
+          ],
+          [
+            'Energía disponible',
+            'Tus límites y tu tiempo cuidan lo que valoras.',
+            '¿Cómo puedo sostener esta coherencia en mi agenda?',
+          ],
+        ],
+      },
+      { tipo: 'h2', texto: 'Un filtro de 3 preguntas para decidir en coherencia' },
+      {
+        tipo: 'p',
+        texto:
+          'Decidir con maestría consiste en elegir en coherencia con quien deseas ser. Ante una elección importante, respira y recorre este filtro:',
+      },
+      {
+        tipo: 'listaNumerada',
+        items: [
+          '¿Qué valor está en juego? Nómbralo con claridad (familia, libertad, honestidad, crecimiento, serenidad).',
+          '¿Cómo honra esta opción lo que valoro? Observa de qué manera te acerca a la vida que eliges construir.',
+          '¿Quién elijo ser con esta decisión? Cada elección esculpe tu identidad.',
+        ],
+      },
+      { tipo: 'h2', texto: 'Volver a poner el poder dentro de ti' },
+      {
+        tipo: 'p',
+        texto:
+          'ReEmpodérate es una invitación a recordar que el poder reside dentro de ti y a reclamar tu autoría. Tu vida se expande en el instante en que decides quién quieres ser, valor por valor y decisión por decisión.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'Si estás atravesando un cruce de caminos y deseas ordenar los valores que guían tu próxima decisión.',
+      },
+    ],
+  },
+  en: {
+    titulo: 'Values and decision-making: the filter that defines who you are',
+    resumen:
+      'Your values are the inner compass that holds every choice. Here is the Coherence Triad applied to decisions, plus a three-question filter to choose from who you decide to be.',
+    fechaTexto: 'December 21, 2026',
+    imagenAlt: 'The 3D Reality Loop and the Emotional Attraction Scale',
+    imagenPie: 'Values as an inner compass: the filter that sustains every decision.',
+    bloques: [
+      {
+        tipo: 'p',
+        texto:
+          'At ReEmpowerYou, values work as your inner compass: they reveal what matters to you at the deepest level and sustain your choices at every stage.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'When you move through a transition —a professional reinvention, a new family dynamic or a change of direction in life—, your values bring you back to your center and let you listen to your own criteria with clarity and presence.',
+      },
+      { tipo: 'h2', texto: 'The Coherence Triad: Being, Doing and Having' },
+      {
+        tipo: 'p',
+        texto:
+          'Your values come alive when they travel through three movements woven into your daily life:',
+      },
+      {
+        tipo: 'lista',
+        items: [
+          'BEING — Recognize them. Ask yourself what you choose to honor above all: freedom, family, honesty, growth, calm. When your value is clear, your decisions are born from coherence.',
+          'DOING — Live them in small actions. A value becomes visible in your calendar. When you value family, it shows in your time; when you value freedom, it shows in your boundaries; when you value growth, it shows in what you choose to learn each week.',
+          'HAVING — The result as a consequence. What you want to build flourishes as the natural effect of who you choose to be and of the actions you sustain each day in coherence.',
+        ],
+      },
+      {
+        tipo: 'destacado',
+        texto:
+          'When you integrate Being before Having, every step fills you with peace, even while the result is still taking shape.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'The question that opens horizons in ontological coaching is: «from which values do I choose to achieve it, and who do I decide to be along the way?».',
+      },
+      { tipo: 'h2', texto: 'Every decision expresses a value' },
+      {
+        tipo: 'p',
+        texto:
+          'Every choice you make answers to an inner compass: what do I value most here? When you prioritize security, you choose the known and build stability. When you prioritize freedom, you open yourself to the new and expand your horizon.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'When you decide in tune with your values, your energy aligns and your criteria gain firmness.',
+      },
+      {
+        tipo: 'tabla',
+        cabecera: ['Inner signal', 'What is blooming in you', 'Mirror question'],
+        filas: [
+          [
+            'Peace after choosing',
+            'Your action honors your Being and your inner agreements.',
+            'Which value am I strengthening today?',
+          ],
+          [
+            'Clarity in doubt',
+            'Your own criteria guide the next step.',
+            'Which part of me is growing with this choice?',
+          ],
+          [
+            'Available energy',
+            'Your boundaries and your time care for what you value.',
+            'How can I sustain this coherence in my calendar?',
+          ],
+        ],
+      },
+      { tipo: 'h2', texto: 'A three-question filter to decide in coherence' },
+      {
+        tipo: 'p',
+        texto:
+          'Deciding with mastery means choosing in coherence with who you want to be. Before an important choice, breathe and walk through this filter:',
+      },
+      {
+        tipo: 'listaNumerada',
+        items: [
+          'Which value is at stake? Name it clearly (family, freedom, honesty, growth, serenity).',
+          'How does this option honor what I value? Notice how it brings you closer to the life you choose to build.',
+          'Who do I choose to be with this decision? Every choice sculpts your identity.',
+        ],
+      },
+      { tipo: 'h2', texto: 'Putting the power back inside you' },
+      {
+        tipo: 'p',
+        texto:
+          'ReEmpowerYou is an invitation to remember that power resides within you and to reclaim your authorship. Your life expands the moment you decide who you want to be, value by value and decision by decision.',
+      },
+      {
+        tipo: 'p',
+        texto:
+          'If you are standing at a crossroads and want to order the values guiding your next decision.',
+      },
+    ],
+  },
+}
+
+export const articulos: Articulo[] = [articuloValores, articuloVibracion]
 
 export function buscarArticulo(slug: string): Articulo | undefined {
   return articulos.find(a => a.slug === slug)

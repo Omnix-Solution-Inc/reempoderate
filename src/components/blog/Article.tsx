@@ -78,6 +78,42 @@ export function Article({ slug }: { slug: string }) {
                 </ol>
               )
             }
+            if (b.tipo === 'tabla') {
+              return (
+                <div key={i} className="my-8 overflow-x-auto">
+                  <table className="w-full min-w-[36rem] border-collapse text-left">
+                    <thead>
+                      <tr className="border-b border-bloom/30">
+                        {b.cabecera.map((c, j) => (
+                          <th
+                            key={j}
+                            className="py-3 pr-4 text-[0.62rem] tracking-[0.18em] uppercase text-bloom-deep font-medium"
+                          >
+                            {c}
+                          </th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {b.filas.map((fila, j) => (
+                        <tr key={j} className="border-b border-bloom/15 align-top">
+                          {fila.map((celda, k) => (
+                            <td
+                              key={k}
+                              className={`py-4 pr-4 text-[0.95rem] leading-[1.7] ${
+                                k === 0 ? 'text-ink font-medium' : 'text-ink/75'
+                              }`}
+                            >
+                              {celda}
+                            </td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )
+            }
             return (
               <div
                 key={i}
