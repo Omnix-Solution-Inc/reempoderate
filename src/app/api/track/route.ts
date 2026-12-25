@@ -34,22 +34,9 @@ export async function POST(req: Request) {
     }
   }
 
-  // El navegador real se identifica por su user-agent. Las peticiones
-  // automáticas (rastreadores, monitores, servidores) no son personas y
-  // no se registran: así los reportes cuentan visitas de verdad.
+  // Cada visita se registra tal como llega. Ninguna se descarta: quien visita
+  // el sitio es una persona real y merece quedar en el registro.
   const navegador = (h.get('user-agent') || '').trim()
-  const esAutomatico =
-    !navegador ||
-    /bot|crawl|spider|slurp|headless|node|base44-backend|python-requests|curl|wget|axios|undici|go-http-client|monitor|uptime|pingdom|lighthouse|facebookexternalhit|preview/i.test(
-      navegador
-    )
-
-  if (esAutomatico) {
-    return NextResponse.json(
-      { ok: true, registrado: false, motivo: 'petición automática' },
-      { headers: { 'Cache-Control': 'no-store' } }
-    )
-  }
 
   const muestra = {
     ...cuerpo,
@@ -65,9 +52,9 @@ export async function POST(req: Request) {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        // Se reenvía el user-agent del navegador para que la visita quede
-        // identificada como persona y no como servidor.
-        'user-agent': navegador,
+        // Se reenvía el user-agent del navegador cuando existe, para que la
+        // visita quede identificada con el navegador desde el que se entró.
+        ...(navegador ? { 'user-agent': navegador } : {}),
       },
       body: JSON.stringify(muestra),
     })
