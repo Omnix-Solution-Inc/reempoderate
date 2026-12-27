@@ -145,8 +145,8 @@ export function Article({ slug }: { slug: string }) {
           </h2>
           <p className="text-ink/75 leading-relaxed mb-7 max-w-xl mx-auto">
             {es
-              ? 'Si quieres aterrizar este trabajo a tu momento actual, con preguntas cortas y foco, agenda tu Sesión de Claridad.'
-              : 'If you want to ground this work in your current moment, with short questions and focus, book your Clarity Session.'}
+              ? 'Da el primer paso: escríbeme por WhatsApp y agendamos tu primera sesión de claridad, con preguntas cortas y foco en tu momento actual.'
+              : 'Take the first step: write to me on WhatsApp and we will book your first clarity session, with short questions focused on your current moment.'}
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
@@ -155,7 +155,7 @@ export function Article({ slug }: { slug: string }) {
               rel="noopener noreferrer"
               className="inline-flex items-center justify-center rounded-full bg-bloom-deep px-7 py-3 text-white text-sm font-medium hover:bg-bloom-deep/90 transition"
             >
-              {es ? 'Agenda tu Sesión de Claridad' : 'Book your Clarity Session'}
+              {es ? 'Escribir por WhatsApp' : 'Write on WhatsApp'}
             </a>
             <Link
               href="/rueda-de-la-vida"
